@@ -74,7 +74,15 @@ const EXTERNAL_LIMIT = Number(process.env.EXT_LINKS_LIMIT || 0); // 0 — про
 const batch = EXTERNAL_LIMIT > 0 ? [...ext].slice(0, EXTERNAL_LIMIT) : [...ext];
 const results = { ok: 0, err: [], warn: [] };
 
-async function checkUrl(u) {
+// Жёсткий предел на одну ссылку: AbortController не всегда срабатывает, если
+// зависает DNS или соединение, и тогда проверка (а с ней и деплой в CI) висит
+// десятки минут. Гонка с таймером гарантирует, что каждая ссылка завершится.
+const HARD_TIMEOUT_MS = Number(process.env.CHECK_HARD_TIMEOUT_MS || 20000);
+// Общий бюджет прогона: сеть бывает медленной, но деплой не должен ждать её вечно.
+const BUDGET_MS = Number(process.env.CHECK_BUDGET_SEC || 600) * 1000;
+const startedAt = Date.now();
+
+async function checkOnce(u) {
   try {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 12000);
@@ -90,7 +98,20 @@ async function checkUrl(u) {
   }
 }
 
+async function checkUrl(u) {
+  let timer;
+  const guard = new Promise((resolve) => {
+    timer = setTimeout(() => resolve({ u, kind: 'warn', why: 'таймаут' }), HARD_TIMEOUT_MS);
+    if (typeof timer.unref === 'function') timer.unref();
+  });
+  const res = await Promise.race([checkOnce(u), guard]);
+  clearTimeout(timer);
+  return res;
+}
+
+let skipped = 0;
 for (let i = 0; i < batch.length; i += 8) {
+  if (Date.now() - startedAt > BUDGET_MS) { skipped = batch.length - i; break; }
   const part = await Promise.all(batch.slice(i, i + 8).map(checkUrl));
   for (const r of part) {
     if (r.kind === 'ok') results.ok++;
@@ -98,8 +119,9 @@ for (let i = 0; i < batch.length; i += 8) {
     else results.warn.push(`${r.u} → ${r.why}`);
   }
 }
+if (skipped) console.log(`external links: бюджет ${Math.round(BUDGET_MS / 1000)} с исчерпан, не проверено ${skipped} — проверять локально`);
 
-console.log(`external links: ${ext.size} unique, checked ${batch.length}, ok ${results.ok}, errors ${results.err.length}, warnings ${results.warn.length}`);
+console.log(`external links: ${ext.size} unique, checked ${batch.length - skipped}, ok ${results.ok}, errors ${results.err.length}, warnings ${results.warn.length}`);
 for (const e of results.err) console.log('BROKEN', e);
 for (const w of results.warn.slice(0, 10)) console.log('WARN', w);
 
