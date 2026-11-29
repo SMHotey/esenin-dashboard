@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { buildSectionPages } from './sections.mjs';
+import { buildFirstPublications, SECTION_TITLES, TYPE_LABEL } from './first-publications.mjs';
 import { genreArt, musicArt, filmArt, researchArt, personArt } from './art.mjs';
 import { moscowToday } from './today.mjs';
 
@@ -796,6 +797,56 @@ const worksNoun = works.every((w) => /^(Стихотворение|Поэма|С
 const worksWord = (n) => plural(n, ['произведение', 'произведения', 'произведений']);
 const initials = `${String(A.firstName || '').trim()[0] || ''}${String(A.lastName || '').trim()[0] || ''}`;
 
+// ---------- Первые публикации: где впервые напечатано ----------
+// Разбор поля published из корпуса: журналы, газеты, сборники, книги.
+// Штамп «Фамилия И. О.» в начале записи срезается по вариантам имени автора.
+const authorNames = [
+  A.fullName,
+  A.name,
+  A.patronymic ? `${A.lastName} ${String(A.firstName)[0]}. ${String(A.patronymic)[0]}.` : '',
+  A.patronymic ? `${A.lastName} ${String(A.firstName)[0]}.${String(A.patronymic)[0]}.` : '',
+  A.firstName ? `${String(A.firstName)[0]}. ${A.lastName}` : '',
+].filter(Boolean);
+const firstPubs = buildFirstPublications(works, { authorNames });
+const fpByType = new Map();
+for (const ed of firstPubs.editions) {
+  const key = SECTION_TITLES[ed.type];
+  if (!fpByType.has(key)) fpByType.set(key, []);
+  fpByType.get(key).push(ed);
+}
+const fpTotal = firstPubs.byWork.size;
+const fpWithOnlyYear = firstPubs.unknown.length;
+const fpCovered = works.filter((w) => String(w.published || '').trim()).length;
+
+// ---------- Публикации (журнал): content/publications/*.md с датой в frontmatter ----------
+const TODAY = moscowToday();
+const PUBLISH_ALL = process.env.PUBLISH_ALL === '1';
+const pubDir = join(ROOT, 'content', 'publications');
+let pubFiles = [];
+if (existsSync(pubDir)) pubFiles = (await readdir(pubDir)).filter((f) => f.endsWith('.md')).sort();
+
+const publications = [];
+const scheduled = [];
+for (const f of pubFiles) {
+  const { meta, body } = await readArticle(`publications/${f}`);
+  const date = String(meta.date || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue; // без даты публикация не выпускается
+  const item = { ...meta, date, body, html: mdToHtml(body) };
+  if (PUBLISH_ALL || date <= TODAY) publications.push(item); else scheduled.push(item);
+}
+publications.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+// Разборы, привязанные к произведению: frontmatter publications → work: <slug>.
+// Нужно для двусторонней перелинковки «разбор ↔ текст».
+const pubByWork = new Map();
+for (const p of publications) {
+  const s = String(p.work || '').trim();
+  if (!s) continue;
+  if (!pubByWork.has(s)) pubByWork.set(s, []);
+  pubByWork.get(s).push(p);
+}
+if (scheduled.length) console.log(`  запланировано, ещё не выпущено: ${scheduled.length} (${scheduled[0].date} — ${scheduled[scheduled.length - 1].date})`);
+
 // ---------- home ----------
 
 // Карта «произведение → темы» заполняется при сборке дополнительных разделов.
@@ -826,19 +877,23 @@ const tiles = [
   ['/people/', '02', 'Люди', `Семья, друзья, коллеги — ${stats.people}`],
   ['/life/', '03', 'Жизнь', 'Учёба, увлечения, хронология'],
   ['/works/', '04', 'Библиотека', `${stats.works} ${worksWord(stats.works)} с каталогом`],
-  ['/places/', '05', 'Места', `${places.length} ${plural(places.length, ['место', 'места', 'мест'])}: от Константинова до Нью-Йорка`],
-  ['/legacy/', '06', 'Наследие', 'Гибель, музеи, музыка, кино, переводы'],
-  ['/topics/', '07', 'Темы', `${topics.length} ${plural(topics.length, ['подборка', 'подборки', 'подборок'])} стихов`],
-  ['/books/', '08', 'Книги', books.length ? `${stats.books} ${plural(stats.books, ['издание', 'издания', 'изданий'])} · партнёрские ссылки` : 'Издания автора'],
-  ['/research/', '09', 'Наука', `${stats.research} ${plural(stats.research, ['работа', 'работы', 'работ'])} о ${A.prepositional}`],
-  ['/glossary.html', '10', 'Словарь', 'Диалекты и архаизмы в стихах'],
-  ['/faq.html', '11', 'Вопросы', 'Короткие ответы на частые вопросы'],
-  ['/about.html', '12', 'О проекте', 'Принципы, права, обновления'],
+  ['/publications/', '05', 'Журнал', publications.length
+    ? `${publications.length} ${plural(publications.length, ['статья', 'статьи', 'статей'])}: разборы и история текстов`
+    : 'Разборы текстов и документы'],
+  ['/places/', '06', 'Места', `${places.length} ${plural(places.length, ['место', 'места', 'мест'])}: от Константинова до Нью-Йорка`],
+  ['/legacy/', '07', 'Наследие', 'Гибель, музеи, музыка, кино, переводы'],
+  ['/topics/', '08', 'Темы', `${topics.length} ${plural(topics.length, ['подборка', 'подборки', 'подборок'])} стихов`],
+  ['/books/', '09', 'Книги', books.length ? `${stats.books} ${plural(stats.books, ['издание', 'издания', 'изданий'])} · партнёрские ссылки` : 'Издания автора'],
+  ['/research/', '10', 'Наука', `${stats.research} ${plural(stats.research, ['работа', 'работы', 'работ'])} о ${A.prepositional}`],
+  ['/glossary.html', '11', 'Словарь', 'Диалекты и архаизмы в стихах'],
+  ['/faq.html', '12', 'Вопросы', 'Короткие ответы на частые вопросы'],
+  ['/about.html', '13', 'О проекте', 'Принципы, права, обновления'],
 ];
 
 // рисунок на фоне плитки: scripts/make-tile-art.py → public/img/tiles/<ключ>.svg
 const TILE_ART = {
   '/biography/': 'biography', '/people/': 'people', '/life/': 'life', '/works/': 'library',
+  '/publications/': 'journal',
   '/places/': 'places', '/legacy/': 'legacy', '/topics/': 'topics', '/books/': 'books',
   '/research/': 'research', '/glossary.html': 'glossary', '/faq.html': 'faq', '/about.html': 'about',
   '/legacy/gibel.html': 'gibel', '/legacy/memory.html': 'memory', '/legacy/music.html': 'music',
@@ -892,6 +947,16 @@ const home = `
     </div>
   </div>
 </section>
+
+${publications.length ? `<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div><h2>Свежие статьи</h2><p>Журнал проекта: один текст, один эпизод или один документ за раз.</p></div>
+      <a class="section-link" href="/publications/">Все ${publications.length} ${plural(publications.length, ['статья', 'статьи', 'статей'])} →</a>
+    </div>
+    <div class="works-grid">${publications.slice(0, 3).map(pubCard).join('')}</div>
+  </div>
+</section>` : ''}
 
 <section class="section">
   <div class="wrap">
@@ -1034,34 +1099,6 @@ for (const f of articleFiles) {
 }
 articles.sort((a, b) => (a.kind === 'overview' ? -1 : 0) - (b.kind === 'overview' ? -1 : 0) || a.order - b.order);
 
-// ---------- Публикации (журнал): content/publications/*.md с датой в frontmatter ----------
-const TODAY = moscowToday();
-const PUBLISH_ALL = process.env.PUBLISH_ALL === '1';
-const pubDir = join(ROOT, 'content', 'publications');
-let pubFiles = [];
-if (existsSync(pubDir)) pubFiles = (await readdir(pubDir)).filter((f) => f.endsWith('.md')).sort();
-
-const publications = [];
-const scheduled = [];
-for (const f of pubFiles) {
-  const { meta, body } = await readArticle(`publications/${f}`);
-  const date = String(meta.date || '').trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue; // без даты публикация не выпускается
-  const item = { ...meta, date, body, html: mdToHtml(body) };
-  if (PUBLISH_ALL || date <= TODAY) publications.push(item); else scheduled.push(item);
-}
-publications.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-
-// Разборы, привязанные к произведению: frontmatter publications → work: <slug>.
-// Нужно для двусторонней перелинковки «разбор ↔ текст».
-const pubByWork = new Map();
-for (const p of publications) {
-  const s = String(p.work || '').trim();
-  if (!s) continue;
-  if (!pubByWork.has(s)) pubByWork.set(s, []);
-  pubByWork.get(s).push(p);
-}
-if (scheduled.length) console.log(`  запланировано, ещё не выпущено: ${scheduled.length} (${scheduled[0].date} — ${scheduled[scheduled.length - 1].date})`);
 
 const biographyIndex = `
 ${crumbs([['/', 'Главная'], [null, 'Биография']])}
@@ -1288,6 +1325,7 @@ ${crumbs([['/', 'Главная'], [null, 'Библиотека']])}
   <p>${stats.works} ${worksWord(stats.works)}${genreSummary ? `: ${genreSummary}` : ''}. Поиск — по названию и первой строке.</p>
   <div class="tag-row" style="margin-top:14px">
     <a class="chip" href="/topics/">Стихи по темам</a>
+    <a class="chip" href="/works/first-publications.html">Первые публикации</a>
     <a class="chip" href="/works/az.html">Алфавитный указатель</a>
     <a class="chip" href="/glossary.html">Словарь к стихам</a>
     <a class="chip" href="/legacy/music.html">Песни и романсы</a>
@@ -1350,6 +1388,11 @@ function workPage(w, index) {
   <article class="wrap poem-page">
     <div class="meta-line"><span class="badge">${esc(w.genre)}</span>${w.year ? `<span>${w.year}</span>` : ''}<span>Источник: ${esc(w.sourceLabel || 'Викитека')}</span></div>
     <h1 class="poem-title">${esc(w.title)}</h1>
+    ${(() => {
+      const fp = firstPubs.byWork.get(w.slug);
+      if (!fp) return '';
+      return `<p class="fp-first">Впервые: <a href="/works/first-publications.html#${esc(fp.slug)}">«${esc(fp.name)}»</a>${fp.year ? `, ${fp.year}` : ''}${fp.detail ? `, ${esc(fp.detail)}` : ''}</p>`;
+    })()}
     <div class="poem-tools">
       <span class="label">Текст:</span>
       <button data-poem-action="smaller" aria-label="Уменьшить шрифт">A−</button>
@@ -1386,6 +1429,38 @@ function workPage(w, index) {
     </div>
   </section>`;
 }
+
+// ---------- первые публикации (страница) ----------
+
+const fpSections = [...fpByType.entries()].map(([title, eds]) => `
+<h2 class="fp-head">${esc(title)}<span class="fp-head-n">${eds.length} ${plural(eds.length, ['издание', 'издания', 'изданий'])}</span></h2>
+<div class="fp-grid">
+  ${eds.map((ed) => `<article class="panel fp-card" id="${esc(ed.slug)}">
+    <div class="meta-line"><span class="badge">${esc(TYPE_LABEL[ed.type])}</span>${ed.first ? `<span>${ed.first}${ed.last && ed.last !== ed.first ? `—${ed.last}` : ''}</span>` : ''}<span>${ed.count} ${plural(ed.count, ['текст', 'текста', 'текстов'])}</span></div>
+    <h3>«${esc(ed.name)}»</h3>
+    <ul class="fp-works">${ed.works.map((w) => `<li><span class="y">${w.pubYear || w.year || ''}</span><a href="${workUrl(w)}">${esc(w.title)}</a>${w.detail ? `<span class="d">${esc(w.detail)}</span>` : ''}</li>`).join('')}</ul>
+  </article>`).join('')}
+</div>`).join('');
+
+const firstPublicationsPage = `${crumbs([['/', 'Главная'], ['/works/', 'Библиотека'], [null, 'Первые публикации']])}
+<div class="wrap page-head">
+  <h1>Первые публикации</h1>
+  <p>Где впервые напечатан текст: ${fpTotal} ${plural(fpTotal, ['произведение', 'произведения', 'произведений'])} в ${firstPubs.editions.length} ${plural(firstPubs.editions.length, ['издании', 'изданиях', 'изданиях'])} — журналах, газетах, сборниках и книгах.${fpCovered < works.length ? ` Сведения о первой публикации есть у ${fpCovered} из ${works.length} ${worksWord(works.length)}; для остальных издание в корпусе не указано.` : ''} Внутри издания тексты идут по дате первой публикации, с номером выпуска и страницей.</p>
+  <div class="tag-row" style="margin-top:14px">
+    <a class="chip" href="/works/">Каталог произведений</a>
+    <a class="chip" href="/works/az.html">Алфавитный указатель</a>
+    <a class="chip" href="/publications/">Журнал проекта</a>
+  </div>
+</div>
+<div class="wrap" style="padding-bottom:50px">
+  ${fpSections || '<div class="note">Сведения о первых публикациях ещё собираются.</div>'}
+  ${fpWithOnlyYear ? `<details class="fp-more">
+    <summary>Ещё ${fpWithOnlyYear} ${plural(fpWithOnlyYear, ['произведение', 'произведения', 'произведений'])} с датой, но без названия издания</summary>
+    <p>В библиографической записи у этих текстов указан только год или день публикации. Издание не установлено, поэтому здесь они не приписаны ни одному журналу или сборнику.</p>
+    <ul class="fp-unknown">${firstPubs.unknown.map((w) => `<li><a href="${workUrl(w)}">${esc(w.title)}</a>${w.year ? ` <span class="y">${w.year}</span>` : ''}</li>`).join('')}</ul>
+  </details>` : ''}
+  <div class="source-box"><b>Откуда сведения.</b> Издания и даты взяты из библиографических описаний в составе корпуса: Полное собрание сочинений и указания к текстам. Записи приведены к единому виду; при расхождении источников приоритет у академического собрания. Полный перечень — в разделе <a href="/sources.html">«Источники»</a>.</div>
+</div>`;
 
 // ---------- books ----------
 
@@ -1883,6 +1958,13 @@ await writePage('works/index.html', layout({
   breadcrumb: [['/', 'Главная'], [null, 'Библиотека']],
 }));
 
+await writePage('works/first-publications.html', layout({
+  title: `Первые публикации ${A.genitive}: журналы, газеты, сборники`,
+  description: `Где впервые напечатаны произведения ${A.genitive}: ${fpTotal} текстов в ${firstPubs.editions.length} изданиях, с номером выпуска и датой.`,
+  content: firstPublicationsPage, active: 'works',
+  breadcrumb: [['/', 'Главная'], ['/works/', 'Библиотека'], [null, 'Первые публикации']],
+}));
+
 for (let i = 0; i < works.length; i++) {
   const w = works[i];
   const ld = {
@@ -2074,6 +2156,7 @@ const searchItems = [
   { t: 'Источники', u: '/sources.html', g: 'Раздел', k: 'Реестр', s: 'Уровни достоверности' },
   { t: 'Версии', u: '/versions.html', g: 'Раздел', k: 'Спорные вопросы', s: 'Что установлено, а что — версия' },
   { t: 'О проекте', u: '/about.html', g: 'Раздел', k: 'Права и принципы', s: 'Лицензии, партнёрские ссылки, обновления' },
+  { t: 'Первые публикации', u: '/works/first-publications.html', g: 'Раздел', k: 'Библиотека', s: 'Где впервые напечатаны произведения: журналы, газеты, сборники' },
   ...extra.search,
   ...publications.map((p) => ({ t: p.title, u: `/publications/${p.slug}.html`, g: 'Журнал', k: p.category || 'Публикация', s: p.excerpt || '' })),
 ];
@@ -2097,6 +2180,7 @@ const urls = [
   ...Object.keys(categories).filter((k) => people.some((p) => p.category === k)).map((k) => `/people/${k}.html`),
   ...people.map((p) => `/people/${p.id}.html`),
   '/life/studies.html', '/life/passions.html', '/life/timeline.html',
+  '/works/first-publications.html',
   '/publications/',
   ...publications.map((p) => `/publications/${p.slug}.html`),
   ...works.map(workUrl),

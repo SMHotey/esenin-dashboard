@@ -1127,3 +1127,29 @@ select, .select {
   .lead-figure.is-portrait { float: none; width: 100%; margin: 6px 0 18px; }
   .lead-figure.is-portrait img { max-height: 380px; }
 }
+
+/* ---------- первые публикации: издание → тексты ---------- */
+
+.fp-first { margin: -8px 0 20px; font-size: 13.5px; color: var(--muted); }
+.fp-first a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--accent-soft); }
+.fp-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+  font-size: 26px; margin: 34px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+}
+.fp-head:first-of-type { margin-top: 8px; }
+.fp-head-n { font-size: 13px; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.fp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fp-card { padding: 20px 22px; }
+.fp-card:target { border-color: var(--accent); box-shadow: var(--shadow); }
+.fp-card h3 { font-size: 19px; margin: 8px 0 12px; line-height: 1.3; }
+.fp-works { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fp-works li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; font-size: 14px; line-height: 1.45; }
+.fp-works .y { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 36px; font-size: 12.5px; }
+.fp-works .d { color: var(--muted); font-size: 12.5px; }
+.fp-more { margin-top: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 18px 22px; }
+.fp-more summary { cursor: pointer; font-weight: 600; }
+.fp-more p { color: var(--ink-soft); font-size: 14px; max-width: 70ch; margin: 12px 0; }
+.fp-unknown { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; font-size: 14px; }
+.fp-unknown li { break-inside: avoid; margin-bottom: 7px; }
+.fp-unknown .y { color: var(--muted); font-size: 12.5px; }
+@media (max-width: 900px) { .fp-grid { grid-template-columns: 1fr; } .fp-unknown { columns: 1; } }

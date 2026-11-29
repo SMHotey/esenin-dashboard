@@ -710,6 +710,37 @@ if (googleCode) {
   else info.push('Google: файл подтверждения на месте');
 }
 
+// --- журнал и первые публикации ---
+// Раздел «Журнал» уже терялся из структуры главной: в меню он был, в плитках — нет,
+// поэтому проверяем не наличие страницы, а видимость входа в раздел.
+const homeHtml = await readFile(join(DIST, 'index.html'), 'utf8');
+if (!homeHtml.includes('href="/publications/">')) errors.push('главная: нет ссылки на «Журнал» в плитках разделов');
+if (!homeHtml.includes('Свежие статьи')) errors.push('главная: нет блока «Свежие статьи»');
+
+const fpFile = join(DIST, 'works', 'first-publications.html');
+if (!existsSync(fpFile)) errors.push('нет страницы /works/first-publications.html');
+else {
+  const fpHtml = await readFile(fpFile, 'utf8');
+  const cardIds = [...fpHtml.matchAll(/<article class="panel fp-card" id="([^"]+)"/g)].map((m) => m[1]);
+  const listItems = (fpHtml.match(/<li><span class="y">/g) || []).length;
+  if (cardIds.length < 10) errors.push(`первые публикации: размечено ${cardIds.length} изданий — слишком мало для корпуса`);
+  if (new Set(cardIds).size !== cardIds.length) errors.push('первые публикации: повторяются id изданий (ломаются якоря)');
+  if (listItems < cardIds.length) errors.push(`первые публикации: текстов в списках (${listItems}) меньше, чем изданий (${cardIds.length})`);
+  if (!/«[А-ЯЁа-яё]/.test(fpHtml)) errors.push('первые публикации: названия изданий не в кавычках-ёлочках');
+  if (!(await readFile(join(DIST, 'works', 'index.html'), 'utf8')).includes('/works/first-publications.html')) {
+    errors.push('каталог /works/: нет ссылки на «Первые публикации»');
+  }
+  // Ссылка «Впервые» на странице текста должна вести в существующий якорь.
+  const withFirst = worksData.filter((w) => existsSync(join(DIST, 'works', `${w.slug}.html`))).slice(0, 40);
+  for (const w of withFirst) {
+    const wh = await readFile(join(DIST, 'works', `${w.slug}.html`), 'utf8');
+    if (!wh.includes('class="fp-first"')) continue;
+    const anchor = wh.match(/first-publications\.html#([^"]+)"/);
+    if (!anchor) errors.push(`works/${w.slug}.html: «Впервые» без якоря издания`);
+    else if (!cardIds.includes(anchor[1])) errors.push(`works/${w.slug}.html: якорь издания «${anchor[1]}» отсутствует на странице первых публикаций`);
+  }
+}
+
 // --- итог ---
 const totalBytes = (await Promise.all(files.map((f) => stat(f).then((s) => s.size)))).reduce((a, b) => a + b, 0);
 info.push(`страниц: ${htmlFiles.length}, файлов: ${files.length}`);

@@ -72,6 +72,21 @@ def open_book():
 """
 
 
+def magazine():
+    return """
+<path d="M150 96h84v92h-84z"/>
+<path d="M150 96l-24-10v92l24 10"/>
+<path d="M234 96l24-10v92l-24 10"/>
+<path d="M162 116h60M162 130h60M162 144h60M162 158h38" opacity=".45"/>
+<path d="M162 176h26" opacity=".45"/>
+<path d="M262 60c14 12 22 26 22 40 0 12-9 21-21 21s-21-9-21-21c0-14 8-28 20-40z" opacity=".85"/>
+<path d="M263 121v-24" opacity=".7"/>
+<path d="M126 62l14 6-38 64-12 4 4-13z" opacity=".8"/>
+<path d="M138 68l8 4" opacity=".5"/>
+<path d="M96 196h168" opacity=".8"/>
+"""
+
+
 def church():
     return """
 <path d="M198 162v-52h84v52"/>
@@ -283,6 +298,7 @@ SCENES = {
     "people": people,
     "life": izba,
     "library": open_book,
+    "journal": magazine,
     "places": church,
     "legacy": monument,
     "topics": birches,

@@ -60,5 +60,10 @@
     "dialog": {
       "enabled": true
     }
+  },
+  "plans": {
+    "legacy": [
+      "1"
+    ]
   }
 }
