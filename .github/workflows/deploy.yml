@@ -27,7 +27,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm run verify
+      # Шаги разделены намеренно: одна «Сборка и проверки» молчала, а упавший
+      # по таймауту шаг не показывал, какая проверка висит.
+      - name: Сборка
+        run: npm run build
+        timeout-minutes: 10
+      - name: Внешние ссылки
+        run: npm run check
+        timeout-minutes: 15
+      - name: Аудит текстов
+        run: npm run audit:texts
+        timeout-minutes: 10
+      - name: Проверки страниц
+        run: node scripts/verify.mjs
+        timeout-minutes: 10
+      - name: Покрытие, граф ссылок, цели Метрики
+        run: node scripts/content-coverage.mjs --gate && node scripts/links-orphans.mjs && node scripts/metrika-goals.mjs
+        timeout-minutes: 10
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
