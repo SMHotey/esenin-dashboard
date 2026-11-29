@@ -89,6 +89,9 @@ async function checkOnce(u) {
     const res = await fetch(u, { method: 'GET', redirect: 'follow', signal: ctl.signal,
       headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Accept-Language': 'ru-RU,ru;q=0.9' } });
     clearTimeout(t);
+    // Тело не читаем, но и не бросаем: незакрытый поток держит сокет, и процесс
+    // не выходит — в CI проверка «завершалась», а шаг висел до полуночи.
+    try { await res.body?.cancel(); } catch { /* тело уже закрыто */ }
     if (res.status >= 500) return { u, kind: 'err', why: `HTTP ${res.status}` };
     if (res.status === 404 || res.status === 410) return { u, kind: 'err', why: `HTTP ${res.status}` };
     if (res.status >= 400) return { u, kind: 'warn', why: `HTTP ${res.status}` };
