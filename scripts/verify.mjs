@@ -714,7 +714,10 @@ if (googleCode) {
 // Раздел «Журнал» уже терялся из структуры главной: в меню он был, в плитках — нет,
 // поэтому проверяем не наличие страницы, а видимость входа в раздел.
 const homeHtml = await readFile(join(DIST, 'index.html'), 'utf8');
-if (!homeHtml.includes('href="/publications/">')) errors.push('главная: нет ссылки на «Журнал» в плитках разделов');
+// Ссылка в шапке такая же по разметке, поэтому плитку ищем по её рисунку.
+if (!homeHtml.includes("--tile-art:url('/img/tiles/journal.svg')")) {
+  errors.push('главная: нет плитки «Журнал» с рисунком — раздел снова выпал из «Разделов проекта»');
+}
 if (!homeHtml.includes('Свежие статьи')) errors.push('главная: нет блока «Свежие статьи»');
 
 const fpFile = join(DIST, 'works', 'first-publications.html');
