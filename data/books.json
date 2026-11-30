@@ -721,44 +721,6 @@
     "coverHeight": 629
   },
   {
-    "id": "izbrannoe-7959041",
-    "productId": "7959041",
-    "title": "Избранное",
-    "format": "Бумажная книга",
-    "publisher": "Интеллект-Книга",
-    "isbn": "978-5-6047869-7-0",
-    "pages": 256,
-    "coverType": "Твердая обложка",
-    "productUrl": "https://www.chitai-gorod.ru/product/izbrannoe-7959041",
-    "stores": [
-      "chitai-gorod"
-    ],
-    "links": [
-      {
-        "store": "chitai-gorod",
-        "url": "https://www.chitai-gorod.ru/r/kSmgW?erid=2W5zFGMHtb3"
-      }
-    ],
-    "category": "Избранное",
-    "tags": [
-      "Твердая обложка",
-      "Избранное",
-      "Интеллект-Книга"
-    ],
-    "searchQuery": "Есенин Избранное",
-    "cover": "/img/books/izbrannoe-7959041.jpg",
-    "coverWebp": "/img/books/izbrannoe-7959041.webp",
-    "coverAlt": "Избранное — обложка издания",
-    "coverCredit": "Фото: Читай-город",
-    "price": 204,
-    "priceCurrency": "RUB",
-    "availability": "InStock",
-    "priceCheckedAt": "2026-10-21",
-    "annotation": "Избранное — компактный вход в лирику, если нужен один том на полке. 256 с., твёрдый переплёт, Интеллект-Книга.",
-    "coverWidth": 400,
-    "coverHeight": 585
-  },
-  {
     "id": "izbrannye-stihi-i-poemy-2756686",
     "productId": "2756686",
     "title": "Избранные стихи и поэмы",
@@ -1480,44 +1442,6 @@
     "coverHeight": 653
   },
   {
-    "id": "ryabinovyy-koster-7640623",
-    "productId": "7640623",
-    "title": "Рябиновый костёр",
-    "format": "Бумажная книга",
-    "publisher": "Искатель",
-    "isbn": "978-5-906998-46-0",
-    "pages": 96,
-    "coverType": "Твердая обложка",
-    "productUrl": "https://www.chitai-gorod.ru/product/ryabinovyy-koster-7640623",
-    "stores": [
-      "chitai-gorod"
-    ],
-    "links": [
-      {
-        "store": "chitai-gorod",
-        "url": "https://www.chitai-gorod.ru/r/NblYs?erid=2W5zFHGfSjT"
-      }
-    ],
-    "category": "Стихотворения",
-    "tags": [
-      "Твердая обложка",
-      "Стихотворения",
-      "Искатель"
-    ],
-    "searchQuery": "Есенин Рябиновый костёр",
-    "cover": "/img/books/ryabinovyy-koster-7640623.jpg",
-    "coverWebp": "/img/books/ryabinovyy-koster-7640623.webp",
-    "coverAlt": "Рябиновый костёр — обложка издания",
-    "coverCredit": "Фото: Читай-город",
-    "price": 140,
-    "priceCurrency": "RUB",
-    "availability": "InStock",
-    "priceCheckedAt": "2026-11-24",
-    "annotation": "Сборник лирики — то, что чаще всего ищут: пейзаж, деревня, любовь, поздние строки. 96 с., твёрдый переплёт, Искатель.",
-    "coverWidth": 400,
-    "coverHeight": 642
-  },
-  {
     "id": "s-a-esenin-izbrannoe-3173984",
     "productId": "3173984",
     "title": "С.А. Есенин. Избранное",
@@ -1782,44 +1706,6 @@
     "annotation": "Собрание под одной обложкой (или в комплекте томов): от ранних стихов до поздних поэм и прозы. 187 с., твёрдый переплёт, RUGRAM_Пальмира.",
     "coverWidth": 400,
     "coverHeight": 582
-  },
-  {
-    "id": "stihi-8051177",
-    "productId": "8051177",
-    "title": "Стихи",
-    "format": "Бумажная книга",
-    "publisher": "АСТ",
-    "isbn": "978-5-17-165964-6",
-    "pages": 144,
-    "coverType": "Твердая обложка",
-    "productUrl": "https://www.chitai-gorod.ru/product/stihi-8051177",
-    "stores": [
-      "chitai-gorod"
-    ],
-    "links": [
-      {
-        "store": "chitai-gorod",
-        "url": "https://www.chitai-gorod.ru/r/OjJUw?erid=2W5zFHaTJ7b"
-      }
-    ],
-    "category": "Стихотворения",
-    "tags": [
-      "Твердая обложка",
-      "Стихотворения",
-      "АСТ"
-    ],
-    "searchQuery": "Есенин Стихи",
-    "cover": "/img/books/stihi-8051177.jpg",
-    "coverWebp": "/img/books/stihi-8051177.webp",
-    "coverAlt": "Стихи — обложка издания",
-    "coverCredit": "Фото: Читай-город",
-    "price": 204,
-    "priceCurrency": "RUB",
-    "availability": "InStock",
-    "priceCheckedAt": "2026-10-21",
-    "annotation": "Сборник лирики — то, что чаще всего ищут: пейзаж, деревня, любовь, поздние строки. 144 с., твёрдый переплёт, АСТ.",
-    "coverWidth": 400,
-    "coverHeight": 637
   },
   {
     "id": "stihi-detyam-2454549",
@@ -2656,43 +2542,5 @@
     "annotation": "Школьная программа: тексты, которые разбирают на уроках, с комментариями и заданиями. 96 с., твёрдый переплёт, Проф-Пресс.",
     "coverWidth": 400,
     "coverHeight": 530
-  },
-  {
-    "id": "dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713",
-    "productId": "6288713",
-    "title": "“Душа грустит о небесах...” (стихотворения поэмы)",
-    "format": "Бумажная книга",
-    "publisher": "Детская литература",
-    "isbn": "9785080059421",
-    "pages": 265,
-    "coverType": "Твердая обложка",
-    "productUrl": "https://www.chitai-gorod.ru/product/dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713",
-    "stores": [
-      "chitai-gorod"
-    ],
-    "links": [
-      {
-        "store": "chitai-gorod",
-        "url": "https://www.chitai-gorod.ru/r/KfsuF?erid=2W5zFGZA8Kj"
-      }
-    ],
-    "category": "Поэмы",
-    "tags": [
-      "Твердая обложка",
-      "Поэмы",
-      "Детская литература"
-    ],
-    "searchQuery": "Есенин “Душа грустит о небесах...” (стихотворения поэмы)",
-    "cover": "/img/books/dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713.jpg",
-    "coverWebp": "/img/books/dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713.webp",
-    "coverAlt": "“Душа грустит о небесах...” (стихотворения поэмы) — обложка издания",
-    "coverCredit": "Фото: Читай-город",
-    "price": 378,
-    "priceCurrency": "RUB",
-    "availability": "InStock",
-    "priceCheckedAt": "2026-10-21",
-    "annotation": "Издание поэм — тех текстов, где у Есенина появляется большая форма. 265 с., твёрдый переплёт, Детская литература.",
-    "coverWidth": 400,
-    "coverHeight": 627
   }
 ]
