@@ -1,46 +1,60 @@
 {
-  "items": [
-    {
-      "id": "klen-ty-moy-opavshiy-7869573",
-      "title": "Клен ты мой опавший...",
-      "productUrl": "https://www.chitai-gorod.ru/product/klen-ty-moy-opavshiy-7869573",
-      "removedAt": "2026-11-24",
-      "why": "партнёрская ссылка и карточка товара отдают 404"
-    },
-    {
-      "id": "stihotvoreniya-poemy-7981114",
-      "title": "Стихотворения. Поэмы",
-      "productUrl": "https://www.chitai-gorod.ru/product/stihotvoreniya-poemy-7981114",
-      "removedAt": "2026-11-24",
-      "why": "партнёрская ссылка и карточка товара отдают 404"
-    },
-    {
-      "id": "izbrannoe-7959041",
-      "title": "Избранное",
-      "productUrl": "https://www.chitai-gorod.ru/product/izbrannoe-7959041",
-      "removedAt": "2026-11-30",
-      "why": "партнёрская ссылка и карточка товара отдают 404"
-    },
-    {
-      "id": "ryabinovyy-koster-7640623",
-      "title": "Рябиновый костёр",
-      "productUrl": "https://www.chitai-gorod.ru/product/ryabinovyy-koster-7640623",
-      "removedAt": "2026-11-30",
-      "why": "партнёрская ссылка и карточка товара отдают 404"
-    },
-    {
-      "id": "stihi-8051177",
-      "title": "Стихи",
-      "productUrl": "https://www.chitai-gorod.ru/product/stihi-8051177",
-      "removedAt": "2026-11-30",
-      "why": "партнёрская ссылка и карточка товара отдают 404"
-    },
-    {
-      "id": "dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713",
-      "title": "“Душа грустит о небесах...” (стихотворения поэмы)",
-      "productUrl": "https://www.chitai-gorod.ru/product/dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713",
-      "removedAt": "2026-11-30",
-      "why": "партнёрская ссылка и карточка товара отдают 404"
-    }
-  ]
+    "items": [
+        {
+            "id": "klen-ty-moy-opavshiy-7869573",
+            "title": "Клен ты мой опавший...",
+            "productUrl": "https://www.chitai-gorod.ru/product/klen-ty-moy-opavshiy-7869573",
+            "removedAt": "2026-11-24",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "stihotvoreniya-poemy-7981114",
+            "title": "Стихотворения. Поэмы",
+            "productUrl": "https://www.chitai-gorod.ru/product/stihotvoreniya-poemy-7981114",
+            "removedAt": "2026-11-24",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "izbrannoe-7959041",
+            "title": "Избранное",
+            "productUrl": "https://www.chitai-gorod.ru/product/izbrannoe-7959041",
+            "removedAt": "2026-11-30",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "ryabinovyy-koster-7640623",
+            "title": "Рябиновый костёр",
+            "productUrl": "https://www.chitai-gorod.ru/product/ryabinovyy-koster-7640623",
+            "removedAt": "2026-11-30",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "stihi-8051177",
+            "title": "Стихи",
+            "productUrl": "https://www.chitai-gorod.ru/product/stihi-8051177",
+            "removedAt": "2026-11-30",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713",
+            "title": "“Душа грустит о небесах...” (стихотворения поэмы)",
+            "productUrl": "https://www.chitai-gorod.ru/product/dusha-grustit-o-nebesah-stihotvoreniya-poemy-6288713",
+            "removedAt": "2026-11-30",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "a-kiss-before-drowning-selected-poems-poceluy-da-v-omut-izbrannye-stih-7805359",
+            "title": "A Kiss Before Drowning. Selected poems / Поцелуй да в омут. Избранные стихотворения",
+            "productUrl": "https://www.chitai-gorod.ru/product/a-kiss-before-drowning-selected-poems-poceluy-da-v-omut-izbrannye-stihotvoreniya-7805359",
+            "removedAt": "2026-12-07",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        },
+        {
+            "id": "stihotvoreniya-i-poemy-bis-hh-esenin-7329241",
+            "title": "Стихотворения и поэмы (БИС ХХ) Есенин",
+            "productUrl": "https://www.chitai-gorod.ru/product/stihotvoreniya-i-poemy-bis-hh-esenin-7329241",
+            "removedAt": "2026-12-07",
+            "why": "партнёрская ссылка и карточка товара отдают 404"
+        }
+    ]
 }
