@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-06",
+  "generatedAt": "2026-12-08",
   "sections": {
     "structure": "2026-11-29",
     "works": "2026-11-18",
     "people": "2026-11-24",
     "timeline": "2026-10-23",
     "biography": "2026-10-23",
-    "publications": "2026-12-04",
+    "publications": "2026-12-06",
     "places": "2026-10-24",
     "legacy": "2026-10-24",
-    "books": "2026-11-30",
+    "books": "2026-12-07",
     "research": "2026-10-20",
     "versions": "2026-10-23",
     "sources": "2026-10-20",
@@ -67,7 +67,8 @@
     "content/publications/stansy-1924-razbor.md": "2026-11-30",
     "content/publications/nizkiy-dom-golubye-stavni-razbor.md": "2026-12-02",
     "content/publications/marfa-posadnitsa-1914-razbor.md": "2026-12-03",
-    "content/publications/cveti-1924-razbor.md": "2026-12-04"
+    "content/publications/cveti-1924-razbor.md": "2026-12-04",
+    "content/publications/isus-mladenec-1916-razbor.md": "2026-12-06"
   },
   "note": "Даты последнего изменения по разделам. Обновляется скриптом scripts/last-updated.mjs из истории git; в CI без истории используется этот файл."
 }
