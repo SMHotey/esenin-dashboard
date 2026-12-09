@@ -845,6 +845,7 @@ for (const p of publications) {
   if (!pubByWork.has(s)) pubByWork.set(s, []);
   pubByWork.get(s).push(p);
 }
+scheduled.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 if (scheduled.length) console.log(`  запланировано, ещё не выпущено: ${scheduled.length} (${scheduled[0].date} — ${scheduled[scheduled.length - 1].date})`);
 
 // ---------- home ----------
