@@ -6,10 +6,10 @@
     "people": "2026-11-24",
     "timeline": "2026-10-23",
     "biography": "2026-10-23",
-    "publications": "2026-12-08",
+    "publications": "2026-12-10",
     "places": "2026-10-24",
     "legacy": "2026-10-24",
-    "books": "2026-12-08",
+    "books": "2026-12-09",
     "research": "2026-10-20",
     "versions": "2026-10-23",
     "sources": "2026-10-20",
@@ -69,7 +69,8 @@
     "content/publications/marfa-posadnitsa-1914-razbor.md": "2026-12-03",
     "content/publications/cveti-1924-razbor.md": "2026-12-04",
     "content/publications/isus-mladenec-1916-razbor.md": "2026-12-06",
-    "content/publications/sirotka-1914-razbor.md": "2026-12-08"
+    "content/publications/sirotka-1914-razbor.md": "2026-12-08",
+    "content/publications/ya-idu-dolinoy-1925-razbor.md": "2026-12-10"
   },
   "note": "Даты последнего изменения по разделам. Обновляется скриптом scripts/last-updated.mjs из истории git; в CI без истории используется этот файл."
 }
