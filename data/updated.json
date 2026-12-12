@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "sections": {
     "structure": "2026-12-09",
     "works": "2026-11-18",
     "people": "2026-11-24",
     "timeline": "2026-10-23",
     "biography": "2026-10-23",
-    "publications": "2026-12-10",
+    "publications": "2026-12-11",
     "places": "2026-10-24",
     "legacy": "2026-10-24",
     "books": "2026-12-09",
@@ -70,7 +70,8 @@
     "content/publications/cveti-1924-razbor.md": "2026-12-04",
     "content/publications/isus-mladenec-1916-razbor.md": "2026-12-06",
     "content/publications/sirotka-1914-razbor.md": "2026-12-08",
-    "content/publications/ya-idu-dolinoy-1925-razbor.md": "2026-12-10"
+    "content/publications/ya-idu-dolinoy-1925-razbor.md": "2026-12-10",
+    "content/publications/dorogaya-syadem-ryadom-1923-razbor.md": "2026-12-11"
   },
   "note": "Даты последнего изменения по разделам. Обновляется скриптом scripts/last-updated.mjs из истории git; в CI без истории используется этот файл."
 }
