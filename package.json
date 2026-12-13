@@ -12,6 +12,7 @@
     "prebuild": "node scripts/last-updated.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/check-links.mjs",
+    "check:live": "node scripts/check-live.mjs",
     "check:affiliate": "node scripts/check-affiliate.mjs",
     "affiliate:refresh": "node scripts/refresh-affiliate.mjs",
     "affiliate:fix": "node scripts/refresh-affiliate.mjs --fix",
