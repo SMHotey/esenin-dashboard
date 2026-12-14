@@ -570,43 +570,6 @@
     "coverHeight": 526
   },
   {
-    "id": "esenin-izbrannoe-7261905",
-    "productId": "7261905",
-    "title": "Есенин. Избранное",
-    "format": "Бумажная книга",
-    "publisher": "Дом Славянской Книги",
-    "isbn": "978-5-91503-147-9",
-    "pages": 320,
-    "coverType": "",
-    "productUrl": "https://www.chitai-gorod.ru/product/esenin-izbrannoe-7261905",
-    "stores": [
-      "chitai-gorod"
-    ],
-    "links": [
-      {
-        "store": "chitai-gorod",
-        "url": "https://www.chitai-gorod.ru/r/zpdCs?erid=2W5zFGDsxBK"
-      }
-    ],
-    "category": "Избранное",
-    "tags": [
-      "Избранное",
-      "Дом Славянской Книги"
-    ],
-    "searchQuery": "Есенин Есенин. Избранное",
-    "cover": "/img/books/esenin-izbrannoe-7261905.jpg",
-    "coverWebp": "/img/books/esenin-izbrannoe-7261905.webp",
-    "coverAlt": "Есенин. Избранное — обложка издания",
-    "coverCredit": "Фото: Читай-город",
-    "price": 192,
-    "priceCurrency": "RUB",
-    "availability": "InStock",
-    "priceCheckedAt": "2026-12-09",
-    "annotation": "Отобранное лучшее: стихи, которые перечитывают, без малоизвестного балласта. 320 с., Дом Славянской Книги.",
-    "coverWidth": 400,
-    "coverHeight": 525
-  },
-  {
     "id": "zametalsa-pozar-goluboj-3122271",
     "productId": "3122271",
     "title": "Заметался пожар голубой",
