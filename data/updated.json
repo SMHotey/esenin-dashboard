@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-17",
   "sections": {
     "structure": "2026-12-13",
     "works": "2026-11-18",
     "people": "2026-11-24",
     "timeline": "2026-10-23",
     "biography": "2026-10-23",
-    "publications": "2026-12-13",
+    "publications": "2026-12-17",
     "places": "2026-10-24",
     "legacy": "2026-10-24",
     "books": "2026-12-14",
@@ -73,7 +73,10 @@
     "content/publications/ya-idu-dolinoy-1925-razbor.md": "2026-12-10",
     "content/publications/dorogaya-syadem-ryadom-1923-razbor.md": "2026-12-11",
     "content/publications/kobyli-korabli-1919-razbor.md": "2026-12-12",
-    "content/publications/pevuchiy-zov-1917-razbor.md": "2026-12-13"
+    "content/publications/pevuchiy-zov-1917-razbor.md": "2026-12-13",
+    "content/publications/rusalka-pod-novyy-god-1915-razbor.md": "2026-12-14",
+    "content/publications/kakaya-noch-ya-ne-mogu-1925-razbor.md": "2026-12-17",
+    "content/publications/snezhnaya-zamyat-1925-razbor.md": "2026-12-17"
   },
   "note": "Даты последнего изменения по разделам. Обновляется скриптом scripts/last-updated.mjs из истории git; в CI без истории используется этот файл."
 }
