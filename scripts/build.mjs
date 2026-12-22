@@ -679,9 +679,17 @@ function leadFigure(item, className = 'lead-figure') {
 
 function affiliateUrl(url, store) {
   try {
-    if (!store?.tagParam || !store?.tag) return url;
     const u = new URL(url);
-    u.searchParams.set(store.tagParam, store.tag);
+    if (store?.tagParam && store?.tag) u.searchParams.set(store.tagParam, store.tag);
+    // utm_medium ставим первым параметром: косметические фильтры анти-баннеров
+    // (например, правило Касперского `a[href*="&utm_medium=cpa"]`) скрывают ссылку,
+    // если перед utm_medium стоит амперсанд. Порядок параметров на трекинг не влияет.
+    if (u.searchParams.get('utm_medium') === 'cpa') {
+      const rest = [...u.searchParams.entries()].filter(([k]) => k !== 'utm_medium');
+      u.search = '';
+      u.searchParams.set('utm_medium', 'cpa');
+      for (const [k, v] of rest) u.searchParams.append(k, v);
+    }
     return u.toString();
   } catch { return url; }
 }
