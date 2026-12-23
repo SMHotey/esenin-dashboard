@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-22",
+  "generatedAt": "2026-12-23",
   "sections": {
-    "structure": "2026-12-13",
+    "structure": "2026-12-22",
     "works": "2026-11-18",
     "people": "2026-11-24",
     "timeline": "2026-10-23",
     "biography": "2026-10-23",
-    "publications": "2026-12-21",
+    "publications": "2026-12-22",
     "places": "2026-10-24",
     "legacy": "2026-10-24",
     "books": "2026-12-20",
@@ -78,7 +78,8 @@
     "content/publications/kakaya-noch-ya-ne-mogu-1925-razbor.md": "2026-12-17",
     "content/publications/snezhnaya-zamyat-1925-razbor.md": "2026-12-17",
     "content/publications/zaglushila-zasukha-zasevki-1914-razbor.md": "2026-12-18",
-    "content/publications/matushka-v-kupalnicu-po-lesu-hodila-1912-razbor.md": "2026-12-21"
+    "content/publications/matushka-v-kupalnicu-po-lesu-hodila-1912-razbor.md": "2026-12-21",
+    "content/publications/nikogda-ya-ne-byl-na-bosfore-1924-razbor.md": "2026-12-22"
   },
   "note": "Даты последнего изменения по разделам. Обновляется скриптом scripts/last-updated.mjs из истории git; в CI без истории используется этот файл."
 }
