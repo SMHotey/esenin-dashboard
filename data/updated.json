@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-26",
+  "generatedAt": "2026-12-29",
   "sections": {
     "structure": "2026-12-22",
     "works": "2026-11-18",
     "people": "2026-11-24",
     "timeline": "2026-10-23",
     "biography": "2026-10-23",
-    "publications": "2026-12-25",
+    "publications": "2026-12-26",
     "places": "2026-10-24",
     "legacy": "2026-10-24",
     "books": "2026-12-20",
@@ -81,7 +81,8 @@
     "content/publications/matushka-v-kupalnicu-po-lesu-hodila-1912-razbor.md": "2026-12-21",
     "content/publications/nikogda-ya-ne-byl-na-bosfore-1924-razbor.md": "2026-12-22",
     "content/publications/klen-ty-moy-opavshiy-1925-razbor.md": "2026-12-23",
-    "content/publications/pismo-ot-materi-1924-razbor.md": "2026-12-25"
+    "content/publications/pismo-ot-materi-1924-razbor.md": "2026-12-25",
+    "content/publications/goluben-1916-razbor.md": "2026-12-26"
   },
   "note": "Даты последнего изменения по разделам. Обновляется скриптом scripts/last-updated.mjs из истории git; в CI без истории используется этот файл."
 }
